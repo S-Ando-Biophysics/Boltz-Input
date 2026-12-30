@@ -1,0 +1,2433 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Boltz用のインプットファイルを作成するサイト</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f7f6;
+      color: #172f33;
+      font: 14px/1.6 "Segoe UI", "Yu Gothic UI", sans-serif;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid #dce4e2;
+    }
+
+    nav, main {
+      width: min(1190px, 93%);
+      margin: auto;
+    }
+
+    nav, .row, button, .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    nav {
+      height: 70px;
+    }
+
+    .brand {
+      font-size: 19px;
+      letter-spacing: -.6px;
+      font-weight: 700;
+    }
+
+    .brand span {
+      font-weight: 400;
+      color: #5d7176;
+    }
+
+    .push {
+      margin-left: auto;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #d4dfdc;
+      border-radius: 8px;
+      padding: 8px 12px;
+      background: white;
+      min-width: 0;
+    }
+
+    button, select, summary {
+      cursor: pointer;
+    }
+
+    button {
+      justify-content: center;
+      font-weight: 600;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+
+    button:hover, select:hover {
+      border-color: #129783;
+      background: #eefbf8;
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: default;
+    }
+
+    svg {
+      vertical-align: middle;
+      flex: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid #63ceba;
+    }
+
+    h1 {
+      font-size: 30px;
+      letter-spacing: -1px;
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 16px;
+      margin: 0;
+    }
+
+    p {
+      margin: 5px 0;
+      color: #60757a;
+    }
+
+    .intro {
+      padding: 31px 0 25px;
+      flex-wrap: wrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.16fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .grid > * {
+      min-width: 0;
+    }
+
+    .card, .panel {
+      background: white;
+      border: 1px solid #dbe4e1;
+      border-radius: 15px;
+      box-shadow: 0 3px 9px #0a493406;
+      overflow: hidden;
+    }
+
+    .card {
+      margin: 0 0 15px;
+      padding: 19px 22px;
+    }
+
+    .top {
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      font: 700 13px monospace;
+      color: #067a6c;
+      background: #def5ef;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .rna {
+      background: #ede9ff;
+      color: #6856ae;
+    }
+
+    .ligand {
+      background: #fff0d7;
+      color: #985811;
+    }
+
+    .icon {
+      padding: 6px;
+      border: 0;
+      color: #667b80;
+      background: transparent;
+    }
+
+    .mono, textarea, .id {
+      font: 15px/1.5 Consolas, monospace;
+    }
+
+    .id {
+      width: 55px;
+      text-align: center;
+      padding: 5px;
+      font-weight: bold;
+    }
+
+    label, .muted, small {
+      font-size: 12px;
+      color: #5c7379;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      resize: vertical;
+      min-height: 49px;
+      margin: 6px 0;
+      letter-spacing: 1.4px;
+    }
+
+    .rail {
+      display: flex;
+      overflow: auto;
+      padding: 6px 0 9px;
+      gap: 4px;
+    }
+
+    .base {
+      font: bold 14px monospace;
+      border: none;
+      background: #edf2f5;
+      color: #587189;
+      display: block;
+      padding: 5px 0;
+      min-width: 29px;
+      border-radius: 5px;
+    }
+
+    .base small {
+      display: block;
+      font: 10px monospace;
+      color: inherit;
+      margin-bottom: 3px;
+    }
+
+    .A {
+      background: #def4e8;
+      color: #137953;
+    }
+
+    .G {
+      background: #fff0d5;
+      color: #985904;
+    }
+
+    .C {
+      background: #dfedff;
+      color: #2967a7;
+    }
+
+    .T, .U {
+      background: #fce4eb;
+      color: #b13b60;
+    }
+
+    .mod {
+      box-shadow: inset 0 0 0 2px #168879;
+    }
+
+    .line {
+      border-top: 1px solid #e5ebe9;
+      margin-top: 9px;
+      padding-top: 12px;
+    }
+
+    .link {
+      color: #007c6d;
+      border: none;
+      background: transparent;
+      padding: 4px 0;
+    }
+
+    .mods {
+      margin-top: 8px;
+      background: #f4f8f7;
+      border-radius: 8px;
+      padding: 9px 12px;
+      flex-wrap: wrap;
+    }
+
+    .mods input {
+      padding: 5px 9px;
+      width: 80px;
+      margin-left: 6px;
+    }
+
+    .add {
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .add button {
+      flex: 1;
+      border-style: dashed;
+      padding: 12px;
+    }
+
+    .panel {
+      position: sticky;
+      top: 18px;
+    }
+
+    .dark {
+      background: #12272e;
+      color: #e4f1f1;
+    }
+
+    .bar {
+      padding: 17px 21px;
+      border-bottom: 1px solid #ffffff1f;
+    }
+
+    .dark button {
+      color: #dbebe9;
+      background: #ffffff09;
+      border-color: #ffffff30;
+      padding: 6px 10px;
+    }
+
+    .dark button:hover {
+      background: #ffffff25;
+    }
+
+    .code {
+      overflow: auto;
+      padding: 16px 0 26px;
+      min-height: 320px;
+      max-height: 55vh;
+      font: 14px/1.82 Consolas, monospace;
+      counter-reset: l;
+    }
+
+    .code div {
+      display: flex;
+      white-space: pre;
+      padding-right: 20px;
+    }
+
+    .code div:before {
+      counter-increment: l;
+      content: counter(l);
+      color: #799398;
+      min-width: 38px;
+      text-align: right;
+      margin-right: 20px;
+      user-select: none;
+    }
+
+    .code b {
+      color: #79e1c9;
+      font-weight: 400;
+    }
+
+    .code i {
+      color: #ffcf92;
+      font-style: normal;
+    }
+
+    .controls {
+      padding: 17px 21px;
+    }
+
+    .primary {
+      background: #007c6c;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+    }
+
+    .primary:hover {
+      background: #006557;
+    }
+
+    .controls input {
+      width: 100%;
+      border: 0;
+      padding: 0;
+      outline-offset: 3px;
+    }
+
+    .file {
+      flex: 1;
+      border: 1px solid #d4dfdc;
+      border-radius: 8px;
+      min-width: 0;
+      padding: 9px 10px;
+    }
+
+    .status {
+      color: #146341;
+      font-size: 13px;
+      margin-bottom: 13px;
+    }
+
+    .bad {
+      color: #b13632;
+    }
+
+    .tip {
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    summary {
+      font-weight: 600;
+    }
+
+    details {
+      padding: 14px 21px;
+      border-top: 1px solid #e0e8e6;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #f1f6f5;
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    dialog {
+      max-width: min(520px, 92vw);
+      border: 0;
+      border-radius: 16px;
+      color: inherit;
+      padding: 24px;
+    }
+
+    dialog::backdrop {
+      background: #152a3388;
+    }
+
+    dialog p {
+      margin: 16px 0;
+    }
+
+    a {
+      color: #007c6c;
+    }
+
+    footer {
+      margin: 24px 0 45px;
+      color: #637678;
+      font-size: 12px;
+    }
+
+    .wrap {
+      flex-wrap: wrap;
+    }
+
+    .field {
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 850px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        position: static;
+      }
+
+      .intro .push {
+        margin-left: 0;
+      }
+
+      .intro {
+        padding: 20px 0;
+      }
+
+      .card {
+        padding: 15px;
+      }
+
+      .brand {
+        font-size: 16px;
+      }
+
+      nav {
+        height: 60px;
+      }
+
+      .desktop {
+        display: none;
+      }
+
+      .controls {
+        padding: 14px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .code {
+        font-size: 13px;
+      }
+
+      .top {
+        gap: 7px;
+      }
+
+      .row {
+        flex-wrap: wrap;
+      }
+
+      .file, .bar, .top {
+        flex-wrap: nowrap;
+      }
+
+      .controls .primary {
+        flex: auto;
+      }
+
+      .add button {
+        padding: 10px 7px;
+      }
+    }
+
+    body {
+      background: #f8fafd;
+      color: #202124;
+      font-family: Arial, "Yu Gothic UI", sans-serif;
+    }
+
+    header {
+      border: 0;
+    }
+
+    nav {
+      width: 96%;
+      height: 70px;
+      gap: 32px;
+    }
+
+    h1 {
+      font-size: clamp(17px, 1.6vw, 23px);
+      font-weight: 500;
+      letter-spacing: 0;
+      margin-right: 1vw;
+    }
+
+    nav a, nav button.icon {
+      color: #303640;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    nav a {
+      display: grid;
+      place-items: center;
+      height: 100%;
+    }
+
+    .tab {
+      border-bottom: 3px solid #145ecb;
+    }
+
+    main {
+      width: min(86%, 1380px);
+    }
+
+    .grid {
+      display: block;
+    }
+
+    .intro {
+      padding: 32px 0 18px;
+    }
+
+    .intro h2 {
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .intro select, .intro button, .icon, .link {
+      background: transparent;
+      border: 0;
+      color: #273345;
+    }
+
+    button, .primary, .dark button {
+      border-radius: 30px;
+      padding: 10px 21px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .card {
+      border: 0;
+      background: #e9eef6;
+      box-shadow: none;
+      border-radius: 20px;
+      padding: 17px 22px;
+      margin-bottom: 12px;
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 155px 92px 80px minmax(0, 1fr) 34px;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .entry label {
+      border: 1px solid #bfc8d5;
+      border-radius: 9px;
+      padding: 5px 13px;
+      min-width: 0;
+      color: #465467;
+      line-height: 18px;
+    }
+
+    .entry label:focus-within {
+      border-color: #0b57d0;
+      background: #f8fbff;
+    }
+
+    .entry input, .entry textarea, .entry select {
+      background: transparent;
+      padding: 0;
+      width: 100%;
+      border: 0;
+      display: block;
+      color: #202124;
+      font: 16px/26px Arial, sans-serif;
+      outline: none;
+      margin: 0;
+      min-height: 0;
+    }
+
+    .entry textarea, .wide input {
+      font-family: Consolas, monospace;
+      letter-spacing: 1px;
+    }
+
+    .entry select.mode {
+      font-size: 12px;
+      height: 18px;
+      width: 96px;
+    }
+
+    .entry small {
+      float: right;
+    }
+
+    .icon {
+      padding: 6px;
+    }
+
+    .line {
+      border-color: #d2dce9;
+      padding-top: 6px;
+    }
+
+    .line b {
+      font-weight: 500;
+    }
+
+    .link {
+      color: #0b57d0;
+      padding: 5px;
+    }
+
+    .mods {
+      background: #f7faff;
+    }
+
+    .rail {
+      padding: 14px 0 4px;
+    }
+
+    .base {
+      border-radius: 6px;
+      padding: 5px 0;
+      font-weight: bold;
+      min-width: 33px;
+    }
+
+    .mod {
+      box-shadow: inset 0 0 0 2px #0b57d0;
+    }
+
+    .add {
+      margin: 20px 0;
+      gap: 8px;
+    }
+
+    .add button, .dark button {
+      flex: none;
+      border: 1px solid #89919d;
+      background: transparent;
+      color: #24303e;
+      padding: 9px 18px;
+    }
+
+    .primary {
+      background: #0b57d0;
+      color: white;
+    }
+
+    .primary:hover {
+      background: #0845aa;
+    }
+
+    button:hover, .add button:hover, .dark button:hover {
+      background: #dce8fc;
+      border-color: #0b57d0;
+    }
+
+    .jump {
+      margin: 18px auto 42px;
+    }
+
+    .panel {
+      position: static;
+      border: 1px solid #c8ced7;
+      box-shadow: none;
+      border-radius: 12px;
+    }
+
+    .dark {
+      color: #202124;
+      background: white;
+    }
+
+    .bar {
+      background: #f0f5fc;
+      border-color: #d4deeb;
+    }
+
+    .code {
+      min-height: 100px;
+      max-height: 460px;
+      font-size: 15px;
+    }
+
+    .code b {
+      color: #1556bd;
+    }
+
+    .code i {
+      color: #8b461b;
+    }
+
+    .controls {
+      border-top: 1px solid #dae2ec;
+    }
+
+    .controls .file {
+      max-width: 470px;
+    }
+
+    .controls .primary {
+      margin-left: auto;
+    }
+
+    pre {
+      background: #edf2f9;
+    }
+
+    a {
+      color: #0b57d0;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline-color: #0b57d0;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        width: 94%;
+      }
+
+      nav {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding: 12px 3% 0;
+      }
+
+      h1 {
+        width: 100%;
+      }
+
+      nav a {
+        padding-bottom: 7px;
+      }
+
+      nav button.icon {
+        padding: 0 0 8px;
+      }
+
+      .entry {
+        grid-template-columns: 1fr 80px 70px 30px;
+        gap: 6px;
+      }
+
+      .entry label {
+        padding: 4px 7px;
+      }
+
+      .wide {
+        grid-row: 2;
+        grid-column: 1 / -1;
+      }
+
+      .card {
+        padding: 13px;
+      }
+
+      .add button {
+        padding: 8px 13px;
+      }
+
+      .intro {
+        padding: 20px 0 10px;
+      }
+
+      .code {
+        font-size: 13px;
+      }
+
+      .base {
+        min-width: 29px;
+      }
+
+      .controls .file {
+        min-width: 150px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .entry {
+        grid-template-columns: 1fr 66px 56px 24px;
+      }
+
+      .entry label {
+        padding: 3px 4px;
+        font-size: 11px;
+      }
+
+      .add button {
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+
+      .entry select {
+        font-size: 13px;
+      }
+
+      .bar {
+        padding: 13px;
+      }
+
+      .bar h2 {
+        font-size: 14px;
+      }
+
+      .intro .push {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      background: #f8fafd;
+      color: #202124;
+    }
+
+    nav {
+      width: 97%;
+      height: 68px;
+      gap: 30px;
+    }
+
+    nav h1 {
+      font-size: 21px;
+    }
+
+    nav a, nav button.icon {
+      font-size: 16px;
+      color: #34383d;
+    }
+
+    nav .sun {
+      font: 32px Arial;
+      line-height: 1;
+    }
+
+    .night {
+      filter: invert(.9) hue-rotate(180deg);
+      background: #eee;
+    }
+
+    main {
+      width: 85%;
+      max-width: 1520px;
+    }
+
+    .intro {
+      padding: 42px 4px 18px;
+      gap: 14px;
+    }
+
+    .intro button {
+      font-size: 15px;
+      padding: 7px 16px;
+      line-height: 28px;
+    }
+
+    .card {
+      background: #e9eef6;
+      border-radius: 18px;
+      padding: 12px 16px 15px;
+      --offset: calc(11.5% + 7% + 56px);
+    }
+
+    .entry {
+      grid-template-columns: 20px 11.5% 7% minmax(0, 1fr) 22px 22px;
+      gap: 12px;
+    }
+
+    .entry label {
+      padding: 4px 15px;
+      border-radius: 8px;
+      line-height: 17px;
+    }
+
+    .entry textarea {
+      font: 16px/26px Arial, sans-serif;
+      letter-spacing: 0;
+      resize: vertical;
+    }
+
+    .entry input, .entry select {
+      height: 26px;
+    }
+
+    .entry input[type=number] {
+      appearance: textfield;
+    }
+
+    .entry .more {
+      font: bold 24px Arial;
+      padding: 0;
+    }
+
+    .expand {
+      color: #78838f;
+      padding: 0;
+    }
+
+    .expand[aria-expanded=true] {
+      transform: rotate(180deg);
+    }
+
+    .grip {
+      background: radial-gradient(circle, #b3bdc7 2px, transparent 2.5px) 0 0 / 7px 7px;
+      width: 14px;
+      height: 21px;
+      cursor: grab;
+      justify-self: center;
+    }
+
+    .note {
+      margin: 3px 0 0 var(--offset);
+      min-height: 20px;
+      font-size: 13px;
+      color: #ae3024;
+    }
+
+    .note button {
+      padding: 0;
+      background: none;
+      border: none;
+      color: #1654aa;
+      font-weight: 400;
+    }
+
+    .extra {
+      padding: 10px 3%;
+    }
+
+    .extra .id {
+      background: #fff;
+    }
+
+    .add {
+      margin: 20px 0 0;
+    }
+
+    .add button, .jump {
+      font-size: 15px;
+      min-height: 46px;
+      padding: 8px 24px;
+      color: #222;
+    }
+
+    .jump {
+      margin: 19px auto 63px;
+      color: white;
+      background: #0b57d0;
+    }
+
+    .jump:disabled {
+      color: #92989e;
+      background: #e7eaed;
+      opacity: 1;
+    }
+
+    .jump:disabled:hover {
+      background: #e7eaed;
+    }
+
+    #issue {
+      text-align: center;
+      color: #af291b;
+    }
+
+    #preview {
+      margin-bottom: 36px;
+    }
+
+    .panel {
+      border-radius: 9px;
+      border-color: #c4c7c9;
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 12px 17px;
+      background: #f4f7fd;
+      color: #222;
+      border-bottom: 1px solid #cbd1d7;
+    }
+
+    .search input {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 4px;
+      font-size: 16px;
+    }
+
+    .filters {
+      padding: 23px 17px;
+      gap: 8px;
+    }
+
+    .filters button {
+      font-size: 14px;
+      border-radius: 8px;
+      padding: 4px 14px;
+    }
+
+    .filters button[aria-pressed=true] {
+      background: #c2e7ff;
+      border-color: transparent;
+      color: #071e36;
+    }
+
+    .filters button[aria-pressed=true]:before {
+      content: '✓';
+      font-size: 16px;
+    }
+
+    .hist {
+      display: grid;
+      grid-template-columns: 50px 1fr 190px 44px;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-top: 1px solid #d4d8dd;
+      font-size: 14px;
+    }
+
+    .hist button {
+      justify-self: start;
+      border: none;
+      padding: 4px 0;
+      font-size: 15px;
+      text-align: left;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .hist > span:first-child {
+      text-align: center;
+      font-size: 20px;
+    }
+
+    .hist > span:nth-child(3) {
+      color: #58606a;
+    }
+
+    #menu button {
+      width: 100%;
+      border: none;
+      padding: 9px 24px;
+    }
+
+    #menu h2 {
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 1100px) {
+      main {
+        width: 92%;
+      }
+
+      .entry {
+        grid-template-columns: 16px 136px 80px 1fr 18px 18px;
+        gap: 9px;
+      }
+
+      .entry label {
+        padding: 4px 8px;
+      }
+
+      .note {
+        margin-left: 259px;
+      }
+
+      .wide {
+        grid-area: auto;
+      }
+
+      nav {
+        gap: 15px;
+      }
+
+      nav h1 {
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .intro {
+        padding: 22px 0 10px;
+        gap: 2px;
+      }
+
+      .intro button {
+        font-size: 13px;
+        padding: 4px 9px;
+      }
+
+      .entry {
+        grid-template-columns: 14px 1fr 76px 20px 20px;
+        gap: 7px;
+      }
+
+      .wide {
+        grid-row: 2;
+        grid-column: 1 / -1;
+      }
+
+      .note {
+        margin-left: 0;
+      }
+
+      .hist {
+        grid-template-columns: 20px 1fr 80px 26px;
+        padding: 10px;
+        gap: 6px;
+        font-size: 12px;
+      }
+
+      .hist button {
+        font-size: 13px;
+      }
+
+      .add button {
+        padding: 6px 12px;
+        font-size: 13px;
+        gap: 3px;
+      }
+
+      .jump {
+        margin-bottom: 32px;
+      }
+
+      .card {
+        padding: 12px;
+      }
+
+      .entry label {
+        padding: 5px 6px;
+      }
+
+      .entry .wide {
+        font-size: 11px;
+      }
+
+      nav {
+        height: auto;
+      }
+
+      nav h1 {
+        font-size: 16px;
+      }
+
+      .entry select.mode {
+        height: 18px;
+      }
+    }
+
+    .card {
+      padding: 18px 24px 16px;
+    }
+
+    .entry {
+      grid-template-columns: 18px 172px 100px auto 1fr;
+      gap: 13px;
+      align-items: center;
+    }
+
+    .entry .wide {
+      grid-column: 2 / -1;
+      grid-row: 2;
+    }
+
+    .entry label.check {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 15px;
+      color: #202124;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    .entry .check input {
+      width: 19px;
+      height: 19px;
+      accent-color: #0b57d0;
+      cursor: pointer;
+    }
+
+    .right {
+      grid-column: 5;
+      justify-self: end;
+    }
+
+    .entry .more {
+      width: 32px;
+    }
+
+    .note {
+      margin-left: 32px;
+      min-height: 0;
+    }
+
+    .note:empty {
+      display: none;
+    }
+
+    .modarea, .rail {
+      margin-left: 31px;
+    }
+
+    .modarea {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .mods {
+      margin: 0;
+      padding: 0;
+      background: none;
+    }
+
+    .mods label {
+      border: 1px solid #bfc8d5;
+      border-radius: 8px;
+      padding: 4px 14px;
+      display: block;
+    }
+
+    .mods input {
+      display: block;
+      background: transparent;
+      padding: 0;
+      border: none;
+      margin: 0;
+      font: 16px/26px Arial;
+      color: #202124;
+    }
+
+    .mods label:nth-child(2) input {
+      width: 115px;
+    }
+
+    .mods label:focus-within {
+      border-color: #0b57d0;
+    }
+
+    .mods input:focus {
+      outline: none;
+    }
+
+    .mods .icon {
+      font-size: 13px;
+    }
+
+    .rail {
+      padding-top: 10px;
+    }
+
+    .entry .wide textarea {
+      font-family: Consolas, monospace;
+    }
+
+    .entry .wide textarea::placeholder {
+      font-family: Arial, sans-serif;
+    }
+
+    #menu label {
+      display: block;
+      margin: 14px 0;
+    }
+
+    .jump {
+      margin-bottom: 50px;
+    }
+
+    @media (max-width: 680px) {
+      .card {
+        padding: 14px 12px;
+      }
+
+      .entry {
+        grid-template-columns: minmax(90px, 1.4fr) 56px auto 1fr;
+        gap: 7px;
+      }
+
+      .grip {
+        display: none;
+      }
+
+      .entry label.check {
+        font-size: 12px;
+        gap: 4px;
+        padding: 0;
+        white-space: nowrap;
+      }
+
+      .entry .check input {
+        width: 15px;
+        height: 15px;
+      }
+
+      .entry .wide {
+        grid-column: 1 / -1;
+      }
+
+      .right {
+        grid-column: 4;
+        gap: 0;
+      }
+
+      .right .link {
+        font-size: 11px;
+      }
+
+      .entry .more {
+        width: 20px;
+      }
+
+      .modarea, .note, .rail {
+        margin-left: 0;
+      }
+
+      .mods label {
+        padding: 4px 8px;
+      }
+
+      .entry .wide textarea {
+        font-size: 15px;
+      }
+    }
+
+    #menu {
+      position: fixed;
+      inset: auto;
+      margin: 0;
+      padding: 7px 0;
+      background: white;
+      color: #202124;
+      border: none;
+      width: 154px;
+      border-radius: 12px;
+      box-shadow: 0 3px 15px #18253b30, 0 1px 4px #18253b20;
+    }
+
+    #menu button {
+      border-radius: 0;
+      justify-content: flex-start;
+      gap: 16px;
+      font-size: 15px;
+      padding: 11px 20px;
+    }
+
+    #menu button:last-child {
+      color: #b3261e;
+    }
+
+    #menu button:hover, #menu button:focus-visible {
+      background: #edf2fa;
+    }
+
+    #menu button:last-child:hover {
+      background: #fff1f0;
+    }
+
+    .more:hover {
+      background: #dae4f5;
+    }
+
+    #preview {
+      margin: 32px 0 22px;
+    }
+
+    #run p {
+      margin: 18px 22px 0;
+      font-size: 13px;
+    }
+
+    #cmd {
+      margin: 0;
+      background: white;
+      font: 15px/1.75 Consolas, monospace;
+      padding: 16px 24px 22px;
+      color: #163459;
+    }
+
+    .term {
+      font: bold 17px monospace;
+      color: #145ebd;
+    }
+
+    .bar h2 {
+      font-weight: 500;
+    }
+
+    .intro {
+      padding-top: 25px;
+    }
+
+    .code {
+      min-height: 0;
+    }
+
+    .bar {
+      flex-wrap: nowrap;
+    }
+
+    .bar button {
+      flex-shrink: 0;
+    }
+
+    #issue {
+      margin-top: 10px;
+    }
+
+    .entry .wide textarea {
+      min-height: 28px;
+    }
+
+    nav .tab {
+      border: 0;
+    }
+
+    nav a:hover {
+      color: #0b57d0;
+    }
+
+    @media (max-width: 680px) {
+      nav {
+        gap: 10px;
+      }
+
+      nav a, nav button.icon {
+        font-size: 13px;
+      }
+
+      .bar h2 {
+        font-size: 14px;
+      }
+
+      .bar button {
+        padding: 6px 11px;
+      }
+
+      .bar {
+        gap: 6px;
+      }
+
+      #cmd {
+        font-size: 13px;
+        padding: 14px;
+      }
+
+      #run p {
+        margin: 14px;
+      }
+    }
+
+    #msa {
+      background: #e9eef6;
+      border-radius: 14px;
+      margin-top: 20px;
+      padding: 15px 20px;
+    }
+
+    #msa label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #202124;
+      font-size: 14px;
+    }
+
+    #msa input {
+      accent-color: #0b57d0;
+      width: 17px;
+      height: 17px;
+    }
+
+    #msa p {
+      font-size: 13px;
+      margin: 6px 0 0 30px;
+    }
+
+    .entry .wide textarea {
+      line-height: 26px;
+      letter-spacing: .04em;
+      word-spacing: .16em;
+      overflow-y: auto;
+    }
+
+    #preview, #run {
+      background: white;
+      color: #202124;
+    }
+
+    .editTools {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #526276;
+      padding: 9px 20px;
+      min-height: 44px;
+      border-bottom: 1px solid #e6edf7;
+    }
+
+    .editTools button {
+      color: #1558ad;
+      border: 0;
+      padding: 4px 7px;
+      font-size: 13px;
+    }
+
+    .editTools button:hover {
+      background: #e7f1ff;
+    }
+
+    .editor {
+      display: grid;
+      grid-template-columns: 50px minmax(0, 1fr);
+      overflow: hidden;
+      border-bottom: 1px solid #e2e8f1;
+    }
+
+    .editor:focus-within {
+      box-shadow: inset 0 0 0 2px #648fd9;
+    }
+
+    .pane {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .paint, .nums, .pane textarea.source, #run #cmd.source {
+      display: block;
+      font: 15px/25px Consolas, "Courier New", monospace;
+      letter-spacing: 0;
+      word-spacing: 0;
+      white-space: pre;
+      font-variant-ligatures: none;
+      tab-size: 2;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      outline: 0;
+      padding: 14px 16px;
+      width: 100%;
+      text-align: left;
+      tab-size: 2;
+    }
+
+    .nums {
+      background: #f6f8fc;
+      color: #79869a;
+      border-right: 1px solid #e3e8f4;
+      padding: 14px 11px 14px 0;
+      text-align: right;
+      user-select: none;
+      overflow: hidden;
+      height: 100%;
+      contain: size;
+    }
+
+    .paint {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      color: #183454;
+      width: max-content;
+      min-width: 100%;
+    }
+
+    .paint i {
+      font-style: normal;
+      color: #1459ba;
+    }
+
+    .paint em {
+      font-style: normal;
+      color: #8b441d;
+    }
+
+    .paint span {
+      background: repeating-linear-gradient(to right, #d6dfeb 0 1px, transparent 1px 2ch);
+    }
+
+    .pane textarea.source, #run #cmd.source {
+      position: relative;
+      resize: vertical;
+      overflow: auto;
+      color: transparent;
+      caret-color: #14356c;
+      background: transparent;
+      min-height: 130px;
+      max-height: 70vh;
+    }
+
+    .source::selection {
+      background: #72adff55;
+      color: transparent;
+    }
+
+    #run p {
+      margin: 14px 20px;
+    }
+
+    .editTools .manual {
+      color: #9a4c10;
+    }
+
+    @media (forced-colors: active) {
+      .paint {
+        display: none;
+      }
+
+      .pane textarea.source, #run #cmd.source {
+        color: CanvasText;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .editor {
+        grid-template-columns: 36px minmax(0, 1fr);
+      }
+
+      .editTools {
+        padding: 8px 10px;
+      }
+
+      .paint, .nums, .pane textarea.source, #run #cmd.source {
+        font-size: 13px;
+      }
+
+      .editTools button {
+        white-space: normal;
+        min-width: 85px;
+      }
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid #e4e9f1;
+      text-align: center;
+      padding: 23px 16px;
+    }
+
+    header h1 {
+      font-size: clamp(17px, 2.15vw, 25px);
+      font-weight: 500;
+      margin: 0;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    main {
+      padding: 32px 0 14px;
+      width: min(88%, 1240px);
+    }
+
+    .add button.clear {
+      border: 0;
+      background: transparent;
+    }
+
+    .add button.clear:hover {
+      background: #dce7f8;
+    }
+
+    .entry .right {
+      flex-wrap: nowrap;
+      gap: 4px;
+    }
+
+    .entry {
+      grid-template-columns: 18px 186px 105px auto 1fr;
+    }
+
+    .note:empty, .status:empty, .editTools:has(button[hidden]), #issue:empty {
+      display: none;
+    }
+
+    #run {
+      margin-bottom: 24px;
+    }
+
+    .bar h2 {
+      font-weight: 500;
+    }
+
+    .entry .wide textarea::placeholder {
+      font-size: 15px;
+    }
+
+    .entry .wide textarea {
+      word-spacing: .13em;
+    }
+
+    .entry .mode {
+      font-weight: 500;
+    }
+
+    .card .entry .wide {
+      grid-column: 2 / -1;
+    }
+
+    .entry .wide input {
+      font-family: Consolas, monospace;
+    }
+
+    @media (max-width: 830px) {
+      main {
+        width: 94%;
+        padding-top: 20px;
+      }
+
+      .entry {
+        grid-template-columns: 15px 156px 78px auto 1fr;
+        gap: 7px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .entry {
+        grid-template-columns: minmax(115px, 1fr) 61px auto auto;
+      }
+
+      .entry .right {
+        grid-column: 4;
+      }
+
+      .card .entry .wide {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 410px) {
+      .entry {
+        grid-template-columns: 1fr 60px auto;
+      }
+
+      .entry .check {
+        grid-row: 2;
+        grid-column: 1 / 3;
+      }
+
+      .entry .right {
+        grid-column: 3;
+        grid-row: 1;
+      }
+
+      .card .entry .wide {
+        grid-row: 3;
+      }
+
+      .entry label.check {
+        padding-left: 2px;
+      }
+    }
+
+    #warnings {
+      margin: 16px 0 0;
+      padding: 12px 16px 12px 44px;
+      position: relative;
+      border: 1px solid #f0c3bd;
+      background: #fff3f1;
+      border-radius: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    #warnings:has(#issue:empty):has(#status:empty) {
+      display: none;
+    }
+
+    #warnings:before {
+      content: "!";
+      position: absolute;
+      left: 15px;
+      top: 13px;
+      width: 18px;
+      height: 18px;
+      border: 1.6px solid #b3261e;
+      border-radius: 50%;
+      text-align: center;
+      font: bold 14px/18px Arial;
+      color: #b3261e;
+    }
+
+    #warnings #status, #warnings #issue {
+      margin: 0;
+      font-size: 14px;
+      line-height: 22px;
+      text-align: left;
+      color: #99251d;
+    }
+
+    #warnings #issue:not(:empty) + #status:not(:empty) {
+      margin-top: 6px;
+    }
+
+    @media (min-width: 831px) {
+      .entry {
+        grid-template-columns: 18px 225px 105px auto 1fr;
+      }
+    }
+
+    @media (max-width: 830px) {
+      .entry:has(.mode) {
+        grid-template-columns: 15px minmax(205px, 1fr) 80px auto 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .entry:has(.mode) {
+        grid-template-columns: minmax(0, 1fr) 58px 33px;
+      }
+
+      .entry:has(.mode) .right {
+        grid-column: 3;
+        grid-row: 1;
+      }
+
+      .entry:has(.mode) .wide {
+        grid-row: 2;
+      }
+
+      .entry:has(.mode) select {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Boltz用のインプットファイルを作成するサイト</h1>
+  </header>
+
+  <main id="inputs">
+    <div id="cards"></div>
+
+    <div class="row add">
+      <button onclick="add('dna')"><span style="font-size:21px">＋</span>分子を追加</button>
+      <button class="push clear" onclick="resetTo()">↺　クリア</button>
+    </div>
+
+    <div id="warnings" role="alert" aria-atomic="true">
+      <div id="issue"></div>
+      <div id="status"></div>
+    </div>
+
+    <div hidden id="msa">
+      <label><input type="checkbox" id="server" onchange="update()"> タンパク質の MSA を外部サーバーで生成する</label>
+    </div>
+
+    <aside class="panel" id="preview">
+      <div class="dark">
+        <div class="row bar">
+          <b class="term">&lt;/&gt;</b>
+          <h2>インプットファイル（YAML形式）</h2>
+          <button class="push" id="copy" onclick="copyText(this,$('code').value)">コピー</button>
+        </div>
+        <div class="editTools">
+          <span id="codeState"></span>
+          <button onclick="restoreEditor('code')" id="codeReset" hidden>自動生成に戻す</button>
+        </div>
+        <div class="editor">
+          <div class="nums" aria-hidden="true" id="codeNums"></div>
+          <div class="pane">
+            <div class="paint" aria-hidden="true" id="codePaint"></div>
+            <textarea class="source" id="code" aria-label="インプットファイル（YAML形式）" wrap="off" spellcheck="false" autocorrect="off" autocapitalize="off" oninput="editSource(this)" onkeydown="indentKey(event,this)" onscroll="syncView(this)"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="row">
+          <div class="row file">
+            <input id="filename" class="mono" aria-label="ファイル名" value="modified_dna" oninput="update()">
+            <span class="muted">.yaml</span>
+          </div>
+          <button class="primary" id="save" onclick="downloadFile()">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/>
+            </svg>ダウンロード</button>
+        </div>
+      </div>
+    </aside>
+
+    <section id="run" class="panel dark">
+      <div class="row bar">
+        <b class="term">&gt;_</b>
+        <h2>実行コード例</h2>
+        <button class="push" id="cc" onclick="copyText(this,$('cmd').value)">コピー</button>
+      </div>
+      <div class="editTools">
+        <span id="cmdState"></span>
+        <button onclick="restoreEditor('cmd')" id="cmdReset" hidden>自動生成に戻す</button>
+      </div>
+      <div class="editor">
+        <div class="nums" aria-hidden="true" id="cmdNums"></div>
+        <div class="pane">
+          <div class="paint" aria-hidden="true" id="cmdPaint"></div>
+          <textarea class="source" id="cmd" aria-label="実行コード例" wrap="off" spellcheck="false" autocorrect="off" autocapitalize="off" oninput="editSource(this)" onkeydown="indentKey(event,this)" onscroll="syncView(this)"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <div id="menu" popover="auto" aria-label="分子の操作">
+      <button onclick="act('copy')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="8" y="8" width="13" height="13" rx="2"/>
+          <path d="M15 5V3H3V15H5"/>
+        </svg>複製</button>
+      <button onclick="act('del')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>
+        </svg>削除</button>
+    </div>
+  </main>
+
+  <script>
+    const $ = x => document.getElementById(x);
+    const esc = x => String(x)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+    const clean = x => x.replace(/^>[^\n]*\n/, '').replace(/\s/g, '').toUpperCase();
+    const quote = x => "'" + x.replaceAll("'", "''") + "'";
+    const mol = (t, id, s = '') => ({ t, id, s, mods: [], mode: 'ccd', ccd: '' });
+
+    let data = [];
+    let dirty = false;
+    const generated = { code: '', cmd: '' };
+    const manual = { code: false, cmd: false };
+
+    function grouped(s, t) {
+      return (clean(s).match(t === 'protein' ? /.{1,5}/g : /.{1,3}/g) || []).join(' ');
+    }
+
+    function inputSeq(el, i, e) {
+      if (e.isComposing) return;
+      let x = data[i];
+      let raw = el.value;
+      let n = clean(raw.slice(0, el.selectionStart)).length;
+      x.s = clean(raw);
+      let v = grouped(x.s, x.t);
+      if (v !== raw) {
+        let pos = n + Math.floor(Math.max(0, n - 1) / (x.t === 'protein' ? 5 : 3));
+        el.value = v;
+        el.setSelectionRange(pos, pos);
+      }
+      update();
+    }
+
+    function eraseSpace(el, i, e) {
+      if (el.selectionStart !== el.selectionEnd || e.isComposing) return;
+      let p = el.selectionStart;
+      if (e.inputType === 'deleteContentBackward' && el.value[p - 1] === ' ') {
+        el.setSelectionRange(p - 2, p);
+      }
+      if (e.inputType === 'deleteContentForward' && el.value[p] === ' ') {
+        el.setSelectionRange(p, p + 2);
+      }
+    }
+
+    function upper(el) {
+      const start = el.selectionStart;
+      const end = el.selectionEnd;
+      const dir = el.selectionDirection;
+      const v = el.value.replace(/[a-z]/g, c => c.toUpperCase());
+      if (v !== el.value) {
+        el.value = v;
+        el.setSelectionRange(start, end, dir);
+      }
+      return v;
+    }
+
+    function showWarning(message) {
+      $('issue').textContent = message;
+      $('warnings').scrollIntoView({ block: 'nearest' });
+    }
+
+    function resetTo() {
+      if (dirty && !confirm('現在の入力をクリアしますか？')) return;
+      data = [mol('dna', 'A')];
+      manual.code = manual.cmd = false;
+      $('filename').value = 'input';
+      draw();
+      dirty = false;
+    }
+
+    const idList = x => x.id.split(/[,、，]/).map(s => s.trim());
+
+    function freeIds(list) {
+      let used = list.flatMap(idList);
+      return [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].filter(c => !used.includes(c));
+    }
+
+    function add(t) {
+      let id = freeIds(data)[0];
+      if (!id) return showWarning('鎖は最大26個です');
+      data.push(mol(t, id));
+      draw();
+      $('seq' + (data.length - 1)).focus();
+    }
+
+    function modify(i, p = '') {
+      let arr = data[i].mods;
+      let j = p ? arr.findIndex(m => +m.p === p) : -1;
+      if (j < 0 && p && arr.some(m => !m.p)) {
+        j = arr.findIndex(m => !m.p);
+        arr[j].p = p;
+        draw();
+      }
+      if (j < 0) {
+        j = arr.length;
+        arr.push({ p, c: '' });
+        draw();
+      }
+      $('mod' + i + '_' + j).focus();
+    }
+
+    function changeType(i, t) {
+      let x = data[i];
+      let cache = x.cache || {};
+      let old = x.t;
+      cache[old] = { s: x.s, mods: x.mods, mode: x.mode, ccd: x.ccd };
+      data[i] = { ...mol(t, x.id), ...cache[t], cache };
+      draw();
+    }
+
+    function toggleMods(i, on) {
+      let x = data[i];
+      if (on) {
+        x.mods = [{ p: '', c: '' }];
+      } else if (!x.mods.some(m => m.c || m.p) || confirm('この鎖の修飾設定を消去しますか？')) {
+        x.mods = [];
+      }
+      draw();
+    }
+
+    function draw() {
+      $('cards').innerHTML = data.map((x, i) => `
+        <article class="card" ondragover="event.preventDefault()" ondrop="moveItem(event,${i})">
+          <div class="entry">
+            <span class="grip" draggable="true" ondragstart="event.dataTransfer.setData('app/index','${i}')" title="ドラッグで並べ替え"></span>
+            <label>分子タイプ<select onchange="changeType(${i},this.value)">${['dna', 'rna', 'protein', 'ligand'].map(t => '<option value="' + t + '" ' + (t === x.t ? 'selected' : '') + '>' + (t === 'ligand' ? '低分子リガンド・イオン' : t === 'protein' ? 'タンパク質' : t.toUpperCase()) + '</option>').join('')}</select></label>
+            <label>鎖 ID<input placeholder="A, B" value="${esc(x.id)}" oninput="data[${i}].id=upper(this);update()"></label>
+            ${x.t === 'ligand' ? '' : '<label class="check"><input type="checkbox" ' + (x.mods.length ? 'checked' : '') + ' onchange="toggleMods(' + i + ',this.checked)">修飾あり</label>'}
+            <div class="right row">
+              <button class="icon more" title="複製・削除" aria-label="分子 ${i + 1} の操作" aria-controls="menu" onclick="options(${i},this)">⋮</button>
+            </div>
+            ${x.t === 'ligand' ? `
+              <label class="wide">
+                <select aria-label="低分子リガンド・イオンの入力形式" class="mode" onchange="data[${i}].mode=this.value;draw()">
+                  <option value="ccd">CCD</option>
+                  <option value="smiles" ${x.mode === 'smiles' ? 'selected' : ''}>SMILES</option>
+                </select>
+                <input id="seq${i}" autocapitalize="off" spellcheck="false" aria-label="リガンド" placeholder="${x.mode === 'ccd' ? '例 K' : 'SMILES を入力'}" value="${esc(x.mode === 'ccd' ? x.ccd : x.s)}" oninput="data[${i}].${x.mode === 'ccd' ? 'ccd' : 's'}=${x.mode === 'ccd' ? 'upper(this)' : 'this.value'};update()">
+              </label>
+            ` : `
+              <label class="wide">
+                ${x.t === 'protein' ? 'アミノ酸配列（N → C）' : x.t === 'rna' ? 'RNA配列（5′ → 3′）' : 'DNA配列（5′ → 3′）'} <small id="len${i}"></small>
+                <textarea id="seq${i}" rows="1" spellcheck="false" placeholder="${x.t === 'protein' ? 'ACDEF GHIKL MNPQR STVWY' : x.t === 'rna' ? 'ACG UAC GU' : 'ACG TAC GT'}" oninput="inputSeq(this,${i},event)" oncompositionend="inputSeq(this,${i},event)" onbeforeinput="eraseSpace(this,${i},event)">${esc(grouped(x.s, x.t))}</textarea>
+              </label>
+            `}
+          </div>
+          <div class="note" id="note${i}"></div>
+          ${x.t === 'ligand' || !x.mods.length ? '' : `
+            <div class="modarea">
+              ${x.mods.map((m, j) => `
+                <div class="row mods">
+                  <label>位置<input type="number" min="1" value="${esc(m.p)}" oninput="data[${i}].mods[${j}].p=this.value;update()"></label>
+                  <label>CCD<input class="mono" id="mod${i}_${j}" placeholder="コード" value="${esc(m.c)}" oninput="data[${i}].mods[${j}].c=upper(this);update()"></label>
+                  <button class="icon push" aria-label="修飾を削除" onclick="data[${i}].mods.splice(${j},1);draw()">✕</button>
+                </div>
+              `).join('')}
+              <button class="link" onclick="modify(${i})">＋ 修飾を追加</button>
+            </div>
+            <div class="rail" id="rail${i}"></div>
+          `}
+        </article>
+      `).join('');
+      update();
+    }
+
+    function build(list) {
+      let lines = ['version: 1', 'sequences:'];
+      let ids = new Set();
+      let errors = [];
+      if (!list.length) errors.push('分子を追加してください');
+
+      for (let x of list) {
+        let err = s => errors.push((x.id || '?') + ' 鎖：' + s);
+        let ccd = c => /^[A-Z0-9]{1,5}$/.test(c);
+        let group = idList(x);
+
+        for (let id of group) {
+          if (!/^[A-Z]$/.test(id) || ids.has(id)) {
+            err('重複しない英字 ID をカンマで区切って指定してください');
+          }
+          ids.add(id);
+        }
+
+        let cid = group.length === 1 ? quote(group[0]) : '[' + group.map(quote).join(', ') + ']';
+        if (ids.size > group.length) lines.push('');
+        lines.push('  - ' + x.t + ':', '      id: ' + cid);
+
+        if (x.t === 'ligand') {
+          let v = x.mode === 'ccd' ? x.ccd.trim().toUpperCase() : x.s.trim();
+          if (x.mode === 'ccd' ? !ccd(v) : !/^[!-~]+$/.test(v)) {
+            err(x.mode.toUpperCase() + ' を確認してください');
+          }
+          lines.push('      ' + x.mode + ': ' + quote(v));
+          continue;
+        }
+
+        let s = clean(x.s);
+        if (x.t === 'protein') {
+          if (!/^[ACDEFGHIKLMNPQRSTVWY]+$/.test(s)) {
+            err('標準20種類のアミノ酸を1文字表記で指定してください');
+          }
+        } else if (!(x.t === 'dna' ? /^[ACGT]+$/ : /^[ACGU]+$/).test(s)) {
+          err((x.t === 'dna' ? 'A C G T' : 'A C G U') + ' で配列を指定してください');
+        }
+
+        lines.push('      sequence: ' + quote(s));
+        if (x.t === 'protein' && !$('server').checked) {
+          lines.push('      msa: empty');
+        }
+
+        let ps = new Set();
+        if (x.mods.length) lines.push('      modifications:');
+        for (let m of x.mods) {
+          let n = Number(m.p);
+          if (!Number.isInteger(n) || n < 1 || n > s.length || ps.has(n)) {
+            err('修飾位置の範囲・重複を確認してください');
+          }
+          ps.add(n);
+          if (!ccd(m.c)) err('修飾の CCD コードを入力してください');
+          lines.push('        - position: ' + (n || ''), '          ccd: ' + quote(m.c));
+        }
+      }
+
+      return { lines, errors };
+    }
+
+    function update() {
+      dirty = true;
+      data.forEach((x, i) => {
+        let missing = false;
+        $('note' + i).textContent = '';
+        if (x.t === 'ligand') return;
+
+        let s = clean(x.s);
+        $('len' + i).textContent = s.length + (x.t === 'protein' ? ' aa' : ' nt');
+
+        let box = $('seq' + i);
+        box.style.height = 'auto';
+        box.style.height = Math.min(240, Math.max(28, box.scrollHeight)) + 'px';
+
+        if (!x.mods.length) return;
+        let r = $('rail' + i);
+        let pos = r.scrollLeft;
+        r.innerHTML = [...s.slice(0, 5000)].map((c, k) =>
+          `<button class="base ${'ACGTU'.includes(c) ? c : ''} ${x.mods.some(m => +m.p === k + 1) ? 'mod' : ''}" onclick="modify(${i},${k + 1})" title="${k + 1} 番目を修飾"><small>${k + 1}</small>${esc(c)}</button>`
+        ).join('');
+        r.scrollLeft = pos;
+      });
+
+      let protein = data.some(x => x.t === 'protein');
+      $('msa').hidden = !protein;
+      if (!protein) $('server').checked = false;
+
+      let { lines, errors } = build(data);
+      let name = $('filename').value;
+      generated.code = lines.join('\n') + '\n';
+
+      let safe = /^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,99}$/.test(name) ? name : 'input';
+      generated.cmd = 'boltz predict ' + safe + '.yaml \\\n' +
+        '  --model boltz2 \\\n' +
+        '  --accelerator gpu \\\n' +
+        '  --diffusion_samples 5' +
+        (protein && $('server').checked ? ' \\\n  --use_msa_server' : '');
+
+      for (const id of ['code', 'cmd']) {
+        if (!manual[id]) $(id).value = generated[id];
+        paintSource($(id));
+      }
+      checkEditors(errors);
+    }
+
+    function syncView(el) {
+      $(el.id + 'Paint').style.transform = 'translate(' + -el.scrollLeft + 'px,' + -el.scrollTop + 'px)';
+      $(el.id + 'Nums').scrollTop = el.scrollTop;
+    }
+
+    function paintSource(el) {
+      let id = el.id;
+      let rows = el.value.split('\n');
+      $(id + 'Nums').textContent = rows.map((_, i) => i + 1).join('\n') + '\n ';
+      $(id + 'Paint').innerHTML = rows.map(line => {
+        let m = line.match(/^( *)(.*)$/);
+        let body = esc(m[2]);
+        body = id === 'code'
+          ? body.replace(/^(- )?([\w-]+:)(.*)$/, '$1<i>$2</i><em>$3</em>')
+          : body.replace(/^(conda|boltz|--[\w-]+)/, '<i>$1</i>');
+        return '<span>' + m[1] + '</span>' + body;
+      }).join('\n') + '\n';
+
+      if (!el.style.height || el.dataset.lines !== String(rows.length)) {
+        el.style.height = Math.min(480, Math.max(158, rows.length * 25 + 47)) + 'px';
+      }
+      el.dataset.lines = String(rows.length);
+      syncView(el);
+    }
+
+    function editSource(el) {
+      dirty = true;
+      manual[el.id] = el.value !== generated[el.id];
+      paintSource(el);
+      checkEditors(build(data).errors);
+    }
+
+    function checkEditors(errors) {
+      let nameOK = /^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,99}$/.test($('filename').value);
+      let reason = !$('code').value.trim()
+        ? 'YAML を入力してください'
+        : /^[ ]*\t/m.test($('code').value)
+          ? '行頭のタブをスペースに置き換えてください'
+          : manual.code
+            ? ''
+            : errors[0];
+      let error = reason || (!nameOK ? 'ファイル名は英数字・_ で始め、英数字と . _ - を使用してください' : '');
+
+      $('status').textContent = (
+        !manual.code &&
+        data.length === 1 &&
+        !data[0].s &&
+        !data[0].ccd &&
+        data[0].id === 'A' &&
+        !data[0].mods.length &&
+        nameOK
+      ) ? '' : error || '';
+      $('status').className = 'status' + (error ? ' bad' : '');
+      $('issue').textContent = '';
+
+      $('copy').disabled = !!reason;
+      $('save').disabled = !!error;
+      $('cc').disabled = !$('cmd').value.trim() || (!manual.cmd && !!error);
+
+      for (const id of ['code', 'cmd']) {
+        $(id + 'Reset').hidden = !manual[id];
+        $(id + 'State').className = manual[id] ? 'manual' : '';
+        $(id + 'State').textContent = manual[id] ? '手動編集' : '';
+      }
+    }
+
+    function restoreEditor(id) {
+      if (!confirm('手編集した内容を破棄し、自動生成に戻しますか？')) return;
+      manual[id] = false;
+      update();
+    }
+
+    function indentKey(e, el) {
+      if (e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+      let s = el.value;
+      let a = el.selectionStart;
+      let b = el.selectionEnd;
+      let start = s.lastIndexOf('\n', a - 1) + 1;
+      let prev = s.slice(start, a);
+      let spaces = prev.match(/^ */)[0];
+
+      function insert(v, i = a, j = b) {
+        el.setRangeText(v, i, j, 'end');
+        editSource(el);
+      }
+
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        let extra = el.id === 'code' && /:\s*$/.test(prev)
+          ? (/^ *- /.test(prev) ? 4 : 2)
+          : el.id === 'cmd' && /\\$/.test(prev) && !spaces
+            ? 2
+            : 0;
+        insert('\n' + spaces + ' '.repeat(extra));
+        return;
+      }
+
+      if (e.key === 'Backspace' && a === b && prev === spaces && spaces.length >= 2) {
+        e.preventDefault();
+        insert('', a - 2, a);
+        return;
+      }
+
+      if (e.key !== 'Tab') return;
+      e.preventDefault();
+
+      if (a === b && !e.shiftKey) {
+        insert(' '.repeat(2 - prev.length % 2));
+        return;
+      }
+
+      let end = b > a && s[b - 1] === '\n' ? b - 1 : b;
+      let chunk = s.slice(start, end);
+      let changed = chunk.split('\n').map(l => e.shiftKey ? l.replace(/^ {1,2}/, '') : '  ' + l).join('\n');
+      insert(changed, start, end);
+      if (a !== b) el.setSelectionRange(start, start + changed.length);
+    }
+
+    async function copyText(btn, t) {
+      try {
+        await navigator.clipboard.writeText(t);
+        let old = btn.textContent;
+        btn.textContent = 'コピー済み';
+        btn.disabled = true;
+        setTimeout(() => {
+          btn.textContent = old;
+          checkEditors(build(data).errors);
+        }, 1300);
+      } catch {
+        let a = document.createElement('textarea');
+        a.value = t;
+        document.body.append(a);
+        a.select();
+        if (!document.execCommand('copy')) showWarning('手動でコピーしてください');
+        a.remove();
+      }
+    }
+
+    function downloadFile() {
+      let a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([$('code').value], { type: 'application/yaml' }));
+      a.download = $('filename').value + '.yaml';
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    }
+
+    let selected = 0;
+
+    function options(i, button) {
+      selected = i;
+      let menu = $('menu');
+      let box = button.getBoundingClientRect();
+      menu.showPopover();
+      menu.style.left = Math.max(6, box.right - menu.offsetWidth) + 'px';
+      menu.style.top = (
+        box.bottom + menu.offsetHeight + 8 < innerHeight
+          ? box.bottom + 4
+          : Math.max(4, box.top - menu.offsetHeight - 4)
+      ) + 'px';
+      menu.querySelector('button').focus({ preventScroll: true });
+    }
+
+    function act(action) {
+      $('menu').hidePopover();
+      let x = data[selected];
+      if (action === 'del') {
+        data.splice(selected, 1);
+      }
+      if (action === 'copy') {
+        let id = freeIds(data)[0];
+        if (!id) return showWarning('空いている鎖 ID がありません');
+        data.splice(selected + 1, 0, { ...structuredClone(x), id });
+      }
+      draw();
+      if (action === 'copy') $('seq' + (selected + 1)).focus();
+    }
+
+    function moveItem(e, i) {
+      e.preventDefault();
+      let j = e.dataTransfer.getData('app/index');
+      if (j !== '' && data[j]) {
+        data.splice(i, 0, data.splice(+j, 1)[0]);
+        draw();
+      }
+    }
+
+    resetTo();
+  </script>
+</body>
+</html>
