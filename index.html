@@ -215,24 +215,44 @@
       margin-bottom: 3px;
     }
 
-    .A {
-      background: #def4e8;
-      color: #137953;
+    .base.acidic {
+      background: #ffd9da;
+      color: #a11d26;
     }
 
-    .G {
-      background: #fff0d5;
-      color: #985904;
+    .base.basic {
+      background: #d3e5ff;
+      color: #144da1;
     }
 
-    .C {
-      background: #dfedff;
-      color: #2967a7;
+    .base.nonpolar {
+      background: #e2e5e9;
+      color: #3d4652;
     }
 
-    .T, .U {
-      background: #fce4eb;
-      color: #b13b60;
+    .base.polar {
+      background: #ccf0d4;
+      color: #11633a;
+    }
+
+    .nucleic .G {
+      background: #bceaff;
+      color: #075578;
+    }
+
+    .nucleic .A {
+      background: #ffddb5;
+      color: #903b00;
+    }
+
+    .nucleic .T, .nucleic .U {
+      background: #e6d8ff;
+      color: #613399;
+    }
+
+    .nucleic .C {
+      background: #ccf0d4;
+      color: #11633a;
     }
 
     .mod {
@@ -2126,7 +2146,7 @@
               `).join('')}
               <button class="link" onclick="modify(${i})">＋ 修飾を追加</button>
             </div>
-            <div class="rail" id="rail${i}"></div>
+            <div class="rail${x.t === 'dna' || x.t === 'rna' ? ' nucleic' : ''}" id="rail${i}"></div>
           `}
         </article>
       `).join('');
@@ -2194,6 +2214,15 @@
       return { lines, errors };
     }
 
+    function residueClass(type, letter) {
+      if (type !== 'protein') return 'ACGTU'.includes(letter) ? letter : '';
+      if ('DE'.includes(letter)) return 'acidic';
+      if ('HKR'.includes(letter)) return 'basic';
+      if ('AFGILMPVW'.includes(letter)) return 'nonpolar';
+      if ('CNQSTY'.includes(letter)) return 'polar';
+      return '';
+    }
+
     function update() {
       dirty = true;
       data.forEach((x, i) => {
@@ -2212,7 +2241,7 @@
         let r = $('rail' + i);
         let pos = r.scrollLeft;
         r.innerHTML = [...s.slice(0, 5000)].map((c, k) =>
-          `<button class="base ${'ACGTU'.includes(c) ? c : ''} ${x.mods.some(m => +m.p === k + 1) ? 'mod' : ''}" onclick="modify(${i},${k + 1})" title="${k + 1} 番目を修飾"><small>${k + 1}</small>${esc(c)}</button>`
+          `<button class="base ${residueClass(x.t, c)} ${x.mods.some(m => +m.p === k + 1) ? 'mod' : ''}" onclick="modify(${i},${k + 1})" title="${k + 1} 番目を修飾"><small>${k + 1}</small>${esc(c)}</button>`
         ).join('');
         r.scrollLeft = pos;
       });
